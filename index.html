@@ -55,18 +55,6 @@
   }
   .page-desc { font-size: 14px; color: #6c6c8a; max-width: 460px; margin: 0 auto; }
 
-  /* API key row */
-  .api-row { display: flex; gap: 10px; margin-bottom: 16px; align-items: center; }
-  .api-input {
-    flex: 1; background: #0d0d1a; border: 1px solid #1f1f3a; border-radius: 8px;
-    padding: 10px 14px; color: #c0c0d8; font-size: 13px; font-family: 'JetBrains Mono', monospace;
-    outline: none; transition: border-color 0.2s;
-  }
-  .api-input:focus { border-color: #7b6fef; }
-  .api-input::placeholder { color: #3a3a5a; }
-  .api-label { font-size: 11px; color: #6c6c8a; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
-  .api-saved { font-size: 11px; color: #52c41a; margin-left: 4px; }
-
   /* Textarea */
   .transcript-area {
     width: 100%; min-height: 320px; background: #0d0d1a; border: 1px solid #1f1f3a;
@@ -229,12 +217,6 @@
       <p class="page-desc">Paste a transcript from Fathom, Fireflies, Otter, or any other recording tool. Get a structured briefing in seconds.</p>
     </div>
 
-    <div class="api-row">
-      <span class="api-label">API Key</span>
-      <input type="password" id="apiKeyInput" class="api-input" placeholder="sk-ant-api03-..." />
-    </div>
-    <p style="font-size:11px; color:#4a4a6a; margin:-8px 0 20px 0;">Your key stays in your browser. It is never stored on any server.</p>
-
     <div class="textarea-wrap">
       <textarea id="transcriptInput" class="transcript-area" placeholder="[00:00] - Speaker Name&#10;  What they said...&#10;&#10;[00:15] - Another Speaker&#10;  Their response..."></textarea>
       <button class="btn-sample" id="btnSample" onclick="loadSample()">Load sample transcript</button>
@@ -255,7 +237,7 @@
 </div>
 
 <script>
-// ---- System prompt (same as skill spec) ----
+// ---- System prompt ----
 const SYSTEM_PROMPT = `You are a meeting transcript analyser for DrivenStack, a certified automation consultancy with two verticals:
 
 1. CRM Vertical (GHL Sites) — GoHighLevel implementations, CRM migrations, funnel builds. Discovery calls typically taken by Sam.
@@ -336,55 +318,55 @@ Yeah, no worries. Appreciate you making time. So as I mentioned in the email, we
 Tell me more about that. What's breaking?
 
 [00:25] - Marcus Chen (TechFlow Solutions)
-Where do I start. We've got about 2,000 contacts that are basically in limbo. The pipeline stages don't match our actual sales process, so our reps are just kind of winging it. Half the automations we set up last year are either broken or sending the wrong emails. And reporting is basically useless because the data's so messy.
+Where do I start. We've got about 2,000 contacts that are basically in limbo. The pipeline stages don't match our actual sales process, so our reps are just kind of winging it.
 
 [00:48] - Sam
 That's painful. How many reps are using the system actively?
 
 [00:52] - Marcus Chen (TechFlow Solutions)
-We've got eight salespeople. But honestly, maybe four of them actually use it properly. The rest just log stuff in spreadsheets because they've given up on the CRM.
+We've got eight salespeople. But honestly, maybe four of them actually use it properly.
 
 [01:02] - Sam
 Classic. And what does your sales process actually look like? Walk me through the stages.
 
 [01:08] - Marcus Chen (TechFlow Solutions)
-So a lead comes in, usually through our website or LinkedIn ads. Then someone qualifies them, we do a discovery call, then a demo, then proposal, negotiation, closed won or lost. Pretty standard B2B SaaS stuff. But in HubSpot we've got like twelve stages that nobody understands.
+So a lead comes in, usually through our website or LinkedIn ads. Then someone qualifies them, we do a discovery call, then a demo, then proposal, negotiation, closed won or lost. Pretty standard B2B SaaS stuff.
 
 [01:35] - Sam
 Got it. And you mentioned you're looking at GoHighLevel. What drew you to that?
 
 [01:40] - Marcus Chen (TechFlow Solutions)
-A few things. One of our investors actually recommended it. Said it's way more flexible for the kind of outbound we do. Plus the pricing model works better for us since we're scaling the team. We're planning to go from eight to fifteen reps by Q3.
+One of our investors recommended it. Plus the pricing model works better for us since we're scaling from eight to fifteen reps by Q3.
 
 [02:02] - Sam
-Makes sense. The scaling economics with GHL are significantly better. Now, are you also using any marketing automation? Email sequences, SMS, that kind of thing?
+Makes sense. The scaling economics with GHL are significantly better. Are you also using any marketing automation?
 
 [02:12] - Marcus Chen (TechFlow Solutions)
-We use Mailchimp for our newsletter and then HubSpot sequences for sales outreach. We've also been experimenting with SMS through a separate tool called TextMagic. It's all very disconnected.
+We use Mailchimp for our newsletter and HubSpot sequences for sales outreach. Also experimenting with SMS through TextMagic. It's all very disconnected.
 
 [02:28] - Sam
-So three different platforms for what could be one workflow. That's where GHL really shines honestly.
+So three different platforms for what could be one workflow. That's where GHL really shines.
 
 [02:42] - Marcus Chen (TechFlow Solutions)
-That's exactly what we want. The question is really about the migration. We've got two years of data in HubSpot. How painful is that going to be?
+That's exactly what we want. The question is really about the migration. How painful is that going to be?
 
 [02:58] - Sam
-Migrations are never zero pain, but we've done this exact move probably twenty times now. Usually takes about three to four weeks end to end.
+Migrations are never zero pain, but we've done this exact move probably twenty times now. Usually takes three to four weeks end to end.
 
 [03:20] - Marcus Chen (TechFlow Solutions)
 Three to four weeks is fine. What about training?
 
 [03:30] - Sam
-Training is baked into our process. We do hands-on sessions with your team, usually two or three rounds. The goal is your team feels confident within the first month.
+Training is baked into our process. We do hands-on sessions, usually two or three rounds. The goal is your team feels confident within the first month.
 
 [03:48] - Marcus Chen (TechFlow Solutions)
 What does something like this typically cost? Ballpark.
 
 [03:54] - Sam
-For a migration plus setup of this scope, you're looking at three to five thousand pounds. Then GHL itself is significantly cheaper per month than HubSpot.
+For this scope you're looking at three to five thousand pounds. Then GHL itself is significantly cheaper per month than HubSpot.
 
 [04:18] - Marcus Chen (TechFlow Solutions)
-That's actually less than I expected. We're paying HubSpot about two thousand a month right now.
+That's less than I expected. We're paying HubSpot about two thousand a month right now.
 
 [04:36] - Marcus Chen (TechFlow Solutions)
 OK, I think I've heard enough. What's the next step?
@@ -393,7 +375,7 @@ OK, I think I've heard enough. What's the next step?
 Next step would be for me to get access to your HubSpot instance so we can do a proper audit. I'll put together a detailed scope with exact pricing. Should take two to three days.
 
 [05:00] - Marcus Chen (TechFlow Solutions)
-Perfect. I'll send you the access details this afternoon. Do you have case studies from similar migrations?
+Perfect. I'll send you the access details this afternoon. Do you have case studies?
 
 [05:12] - Sam
 Absolutely. I'll send over two or three relevant ones with the proposal.
@@ -430,13 +412,11 @@ function esc(s) {
   return d.innerHTML;
 }
 
-// ---- Load sample ----
 function loadSample() {
   document.getElementById("transcriptInput").value = SAMPLE_TRANSCRIPT;
   document.getElementById("btnSample").style.display = "none";
 }
 
-// ---- Reset ----
 function resetApp() {
   document.getElementById("inputPhase").style.display = "";
   document.getElementById("resultPhase").style.display = "none";
@@ -445,21 +425,14 @@ function resetApp() {
   document.getElementById("errorBox").style.display = "none";
 }
 
-// ---- Analyse ----
+// ---- Analyse (calls your own /api/analyse serverless function) ----
 async function analyse() {
-  const apiKey = document.getElementById("apiKeyInput").value.trim();
   const transcript = document.getElementById("transcriptInput").value.trim();
   const btn = document.getElementById("btnAnalyse");
   const errorBox = document.getElementById("errorBox");
   const shimmer = document.getElementById("shimmer");
 
   errorBox.style.display = "none";
-
-  if (!apiKey) {
-    errorBox.textContent = "Please enter your Anthropic API key above.";
-    errorBox.style.display = "";
-    return;
-  }
   if (!transcript) return;
 
   // Start loading
@@ -479,29 +452,24 @@ async function analyse() {
       transcriptText = transcriptText.slice(0, 60000) + "\n\n[TRANSCRIPT TRUNCATED]";
     }
 
-    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+    // Call YOUR serverless function — API key is server-side
+    const resp = await fetch("/api/analyse", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 4096,
+        transcript: transcriptText,
         system: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: "Analyse this transcript:\n\n" + transcriptText }],
       }),
     });
 
-    if (!resp.ok) {
-      const errData = await resp.json().catch(() => ({}));
-      throw new Error(errData?.error?.message || "API returned status " + resp.status);
-    }
-
     const data = await resp.json();
-    if (data.type === "error") throw new Error(data.error?.message || "API error");
+
+    if (!resp.ok) {
+      throw new Error(data?.error || "API returned status " + resp.status);
+    }
+    if (data.type === "error") {
+      throw new Error(data.error?.message || "API error");
+    }
 
     const text = (data.content || []).map(b => b.text || "").join("");
     if (!text) throw new Error("Empty response from API");
@@ -517,7 +485,7 @@ async function analyse() {
     console.error("Analysis error:", e);
     let msg = "Analysis failed. ";
     if (e.message.includes("JSON")) msg += "The model returned an unexpected format. Try again.";
-    else if (e.message.includes("invalid x-api-key") || e.message.includes("401")) msg += "Invalid API key. Check and try again.";
+    else if (e.message.includes("ANTHROPIC_API_KEY")) msg += "API key not configured on server. Add ANTHROPIC_API_KEY in Vercel environment variables.";
     else if (e.message.includes("overloaded") || e.message.includes("529")) msg += "Claude is overloaded. Wait a moment and try again.";
     else if (e.message.includes("rate")) msg += "Rate limited. Wait a few seconds.";
     else msg += e.message;
@@ -572,32 +540,24 @@ function showResult(result) {
   html += `</div>`;
 
   if (isFounder) {
-    // Context
     html += `<h3 class="section-title"><span class="section-icon">📋</span>Context</h3>`;
     html += `<p class="prose">${esc(result.context)}</p>`;
-
-    // Commitments
     html += `<h3 class="section-title"><span class="section-icon">🤝</span>Commitments</h3>`;
     (result.commitments || []).forEach(c => {
       html += `<div class="commitment-row"><span class="commitment-text">${esc(c.commitment)}</span>${pill(esc(c.owner), "#7b6fef")}</div>`;
     });
-
   } else {
-    // Call summary
     html += `<h3 class="section-title"><span class="section-icon">📝</span>Call Summary</h3>`;
     html += `<p class="prose">${esc(result.callSummary)}</p>`;
 
-    // Next steps
     html += `<h3 class="section-title"><span class="section-icon">➡️</span>Next Steps</h3>`;
     (result.nextSteps || []).forEach(s => {
       html += `<div class="step-row"><span class="step-text">${esc(s.action)}${s.vague ? '<span class="vague-tag">(needs clarification)</span>' : ''}</span>${pill(esc(s.owner), "#7b6fef")}</div>`;
     });
 
-    // Sentiment
     html += `<h3 class="section-title"><span class="section-icon">📈</span>Sentiment Arc</h3>`;
     html += `<p class="prose">${esc(result.sentimentArc)}</p>`;
 
-    // Performance grid
     const perf = result.performance || {};
     html += `<h3 class="section-title"><span class="section-icon">⭐</span>Resource Performance</h3>`;
     html += `<div class="perf-grid">`;
@@ -606,11 +566,9 @@ function showResult(result) {
     });
     html += `</div>`;
 
-    // Question quality
     html += `<h3 class="section-title"><span class="section-icon">❓</span>Question Quality</h3>`;
     html += `<p class="prose">${esc(result.questionQuality)}</p>`;
 
-    // Red flags
     html += `<h3 class="section-title"><span class="section-icon">🚩</span>Red Flags</h3>`;
     if (!result.redFlags || result.redFlags.length === 0) {
       html += `<p class="no-flags">No red flags identified.</p>`;
@@ -624,7 +582,6 @@ function showResult(result) {
     }
   }
 
-  // Footer
   html += `<div class="footer-bar">`;
   html += `<span class="footer-text">Analysed by Claude · Ready to paste into Slack or notes</span>`;
   html += `<button class="btn-copy" onclick="copyJSON()">Copy JSON</button>`;
@@ -632,8 +589,6 @@ function showResult(result) {
 
   html += `</div>`;
   el.innerHTML = html;
-
-  // Store result for copying
   window._lastResult = result;
 }
 
@@ -647,19 +602,9 @@ function copyJSON() {
   }
 }
 
-// Hide sample button when user types
 document.getElementById("transcriptInput").addEventListener("input", function() {
   document.getElementById("btnSample").style.display = this.value ? "none" : "";
 });
-
-// Save API key to localStorage
-document.getElementById("apiKeyInput").addEventListener("change", function() {
-  try { localStorage.setItem("ds_api_key", this.value); } catch(e) {}
-});
-try {
-  const saved = localStorage.getItem("ds_api_key");
-  if (saved) document.getElementById("apiKeyInput").value = saved;
-} catch(e) {}
 </script>
 
 </body>
